@@ -1,0 +1,24 @@
+CREATE DATABASE db_cart_item;
+USE db_cart_item;
+-- drop table CART_ITEMS
+
+CREATE TABLE CART_ITEMS (
+	CartItemID INT PRIMARY KEY AUTO_INCREMENT,
+    UserID INT NOT NULL,
+    ProductID INT NOT NULL,
+    Quantity INT NOT NULL CHECK(Quantity > 0),
+    AddedDate DATETIME DEFAULT (CURRENT_DATE)
+);
+
+SELECT * FROM CART_ITEMS;
+
+INSERT INTO CART_ITEMS (UserID, ProductID, Quantity, AddedDate)
+VALUES
+	(1, 1, 1, '2026-01-01');
+    
+UPDATE CART_ITEMS
+SET Quantity = 1
+WHERE CartItemID = 1;
+
+DELETE FROM CART_ITEMS
+WHERE CartItemID = 1;
